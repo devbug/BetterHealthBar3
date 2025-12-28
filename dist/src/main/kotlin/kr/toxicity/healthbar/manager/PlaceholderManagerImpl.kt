@@ -41,7 +41,7 @@ object PlaceholderManagerImpl : PlaceholderManager, BetterHealthBerManager {
                 e.entity.entity().type.toString().lowercase()
             }
             addPlaceholder("entity_name") { e: HealthBarCreateEvent ->
-                e.entity.entity().name
+                e.entity.entity().customName ?: "{{${e.entity.entity().type.translationKey}}}"
             }
         }
         PlaceholderContainer.BOOL.run {

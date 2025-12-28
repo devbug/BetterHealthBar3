@@ -311,7 +311,14 @@ public class PlaceholderContainer<T> {
             .replacement((r, b) -> MiniMessage.miniMessage().deserialize(r.group()))
             .build();
 
+    private static final Pattern TRANSLATION_KEY_PATTERN = Pattern.compile("\\{\\{(.+?)\\}\\}");
+
     private static @NotNull Component legacyAdapt(@NotNull String s) {
+        var matcher = TRANSLATION_KEY_PATTERN.matcher(s);
+        if (matcher.find()) {
+            var translationKey = matcher.group(1);
+            return Component.translatable(translationKey);
+        }
         return LegacyComponentSerializer.legacySection().deserialize(s).replaceText(TO_MINI_MESSAGE);
     }
 }
